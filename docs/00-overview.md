@@ -13,7 +13,7 @@ Last updated: 2026-07-27
 <summary>References</summary>
 
 - [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview)
-- [Microsoft Sentinel architecture](https://learn.microsoft.com/en-us/azure/sentinel/architecture)
+- [Microsoft Sentinel architecture](https://learn.microsoft.com/en-us/azure/sentinel/sample-workspace-designs)
 - [Microsoft Sentinel documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
 
 </details>

@@ -12,8 +12,8 @@ Last updated: 2026-07-27
 <details markdown>
 <summary>References</summary>
 
-- [Microsoft Sentinel SOC (security operations center) optimization](https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization)
-- [Monitor Microsoft Sentinel health](https://learn.microsoft.com/en-us/azure/sentinel/health-audit-log)
+- [Microsoft Sentinel SOC (security operations center) optimization](https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-reference)
+- [Monitor Microsoft Sentinel health](https://learn.microsoft.com/en-us/azure/sentinel/health-audit)
 - [Microsoft Sentinel automation](https://learn.microsoft.com/en-us/azure/sentinel/automation/automation)
 
 </details>

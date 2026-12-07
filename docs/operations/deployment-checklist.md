@@ -12,8 +12,8 @@ Last updated: 2026-07-27
 <details markdown>
 <summary>References</summary>
 
-- [Plan and prepare Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/plan-prepare)
-- [Microsoft Sentinel architecture](https://learn.microsoft.com/en-us/azure/sentinel/architecture)
+- [Plan and prepare Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/deploy-overview)
+- [Microsoft Sentinel architecture](https://learn.microsoft.com/en-us/azure/sentinel/sample-workspace-designs)
 - [Microsoft Sentinel deployment guide](https://learn.microsoft.com/en-us/azure/sentinel/deploy-overview)
 
 </details>

@@ -14,7 +14,7 @@ Last updated: 2026-07-27
 
 - [Microsoft Sentinel data connectors](https://learn.microsoft.com/en-us/azure/sentinel/connect-data-sources)
 - [Data connector reference](https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference)
-- [Health and audit logs](https://learn.microsoft.com/en-us/azure/sentinel/health-audit-log)
+- [Health and audit logs](https://learn.microsoft.com/en-us/azure/sentinel/health-audit)
 
 </details>
 
