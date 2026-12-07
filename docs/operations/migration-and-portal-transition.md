@@ -13,6 +13,7 @@ Last updated: 2026-07-27
 <summary>References</summary>
 
 - [Microsoft Sentinel in the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal)
+- [Transition your Sentinel environment to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender)
 - [Migrate to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/migration)
 - [Microsoft Sentinel documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
 
@@ -23,6 +24,13 @@ Last updated: 2026-07-27
 Sentinel capabilities and portal experiences evolve. Treat a portal transition,
 security information and event management (SIEM) migration, or connector replacement as a controlled service change with an
 inventory, parallel validation, responder training, and rollback plan.
+
+Microsoft states that after **March 31, 2027**, Sentinel will no longer be
+supported in the Azure portal and customers will be redirected to the Defender
+portal. Sentinel is available there without Defender XDR or an E5 license, though
+some Defender capabilities require additional services or licensing. Plan the
+transition using the current Microsoft guidance rather than assuming both portal
+experiences remain available indefinitely.
 
 ## Build the migration inventory
 
@@ -37,18 +45,25 @@ rollback action.
 1. Confirm current product guidance, supported migration paths, and portal
    availability for your region and tenant.
 2. Export or version-control custom content and configuration before changing it.
-3. Pilot with representative data, alerts, entities, incidents, and automation.
+3. Review the documented changes to permissions, privacy, customer-managed keys,
+   incident correlation, and private networking; pilot representative workflows.
 4. Run the old and new paths in parallel when the use case requires continuity.
 5. Compare data freshness, rule results, incident behavior, role-based access control (RBAC), and cost.
 6. Train responders on the selected portal and update runbooks before cutover.
 7. Decommission old integrations only after evidence, retention, and recovery
-   requirements are satisfied.
+   requirements are satisfied. Confirm which rollback options Microsoft supports
+   for each change; don't assume that a portal transition can be reversed.
+
+The transition guide notes that Azure Monitor Private Link supports private
+ingestion, but Defender portal experiences cannot query workspace data when Log
+Analytics query access is restricted to private endpoints. Assess this constraint
+before onboarding and validate an approved network design.
 
 ## Set up the transition
 
 1. Create a migration backlog mapping every workspace, connector, rule, workbook, playbook, identity, and responder runbook to an owner and target state.
 2. Export or commit custom Sentinel content and record the current portal configuration, role assignments, and incident-routing settings.
-3. Enable the target portal or migration path for one pilot workspace and grant a small responder group the required roles.
+3. Follow the documented prerequisites to onboard a pilot workspace and grant a small responder group the required roles.
 4. Reconnect or validate each pilot connector, then test priority analytics, automation, and incident workflows against representative data.
 5. Run the existing and target paths in parallel for the agreed review period and compare coverage, freshness, access, costs, and responder outcomes.
 6. Approve cutover, train responders, update runbooks, and retain the rollback decision and evidence before decommissioning the old path.

@@ -15,6 +15,7 @@ Last updated: 2026-07-27
 - [Microsoft Sentinel billing and pricing](https://learn.microsoft.com/en-us/azure/sentinel/billing)
 - [Manage Log Analytics costs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-cost-storage)
 - [Log Analytics retention and archive](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-archive)
+- [Microsoft Sentinel data lake](https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-lake-overview)
 
 </details>
 
@@ -23,6 +24,12 @@ Last updated: 2026-07-27
 Sentinel cost is driven primarily by data ingestion, retention, archive, search,
 and related Azure services. Cost control begins with a useful data contract, not
 with deleting data after a detection has already been built around it.
+
+For the Sentinel data lake, review its separate ingestion, processing, storage,
+query, and advanced analytics meters where applicable. Microsoft documents that
+after onboarding, workspace usage is billed through data-lake meters instead of
+the existing long-term retention, search, or auxiliary ingestion meters. Confirm
+the current pricing and eligibility for the actual deployment before estimating.
 
 ## Build a data contract
 

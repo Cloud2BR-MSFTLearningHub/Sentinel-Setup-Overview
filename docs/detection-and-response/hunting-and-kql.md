@@ -35,22 +35,28 @@ next action if it finds a match.
 
 ## Advanced hunting example
 
-Find successful sign-ins immediately following a burst of failed attempts from
-the same address:
+Find successful sign-ins in the 15 minutes after a 15-minute window containing a
+burst of failures from the same address:
 
 ```kusto
 let failed = SigninLogs
     | where TimeGenerated > ago(24h)
-    | where ResultType != "0"
-    | summarize failures = count() by IPAddress, bin(TimeGenerated, 15m)
-    | where failures > 20;
+    | where ResultType != "0" and isnotempty(IPAddress)
+    | summarize failures = count() by IPAddress, windowStart = bin(TimeGenerated, 15m)
+    | where failures > 20
+    | extend windowEnd = windowStart + 15m;
 SigninLogs
 | where TimeGenerated > ago(24h)
-| where ResultType == "0"
+| where ResultType == "0" and isnotempty(IPAddress)
 | join kind=inner failed on IPAddress
-| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, failures
+| where TimeGenerated >= windowEnd and TimeGenerated < windowEnd + 15m
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, failures, windowStart, windowEnd
 | order by TimeGenerated desc
 ```
+
+This is a fixed-window hypothesis, not proof that the same person or account
+performed both actions. Shared addresses and adjacent windows can produce
+multiple matches; validate source events and tune the threshold.
 
 ## Query quality controls
 
